@@ -34,6 +34,7 @@ const TicketCreationTable = lazy(() => import('./pages/ticketing/tickCreation/Ti
 const TicketDetails = lazy(() => import('./pages/ticketing/tickCreation/TicketDetails'));
 const TicketApprovalPage = lazy(() => import('./pages/ticketing/tickForApproval/TicketApprovalPage'));
 const TicketDashboardPage = lazy(() => import('./pages/ticketing/tickDashboard/TicketDashboardPage'));
+const TicketOverview = lazy(() => import('./pages/ticketing/tickOverview/TicketOverviewPage'));
 
 const App = () => {
   return (
@@ -69,6 +70,8 @@ const App = () => {
           <Route path="/ticketDetails/:tn" element={<ProtectedRoute><TicketDetails /></ProtectedRoute>}/>
           <Route path="/ticketApproval" element={<ProtectedRoute><TicketApprovalPage /></ProtectedRoute>}/>
           <Route path="/ticketDashboard" element={<ProtectedRoute><TicketDashboardPage/></ProtectedRoute>} />
+          <Route path="/ticketOverview" element={<ProtectedRoute><TicketOverview/></ProtectedRoute>} />
+          
         </Routes>
       </Suspense>
     </Router>
