@@ -189,18 +189,21 @@ const TicketDashboardPage = () => {
     }, [approver]);
 
     const finalTickets = useMemo(() => {
-        if (!ticket || !maxLevelPerCategory) return [];
-        
-        return ticket.filter((t: any) => {
-            const maxLevel = maxLevelPerCategory?.[t.RequestType];
+      if (!ticket || !maxLevelPerCategory) return [];
 
-            // No approval configured
-            if (maxLevel == null) {
+      return ticket.filter((t: any) => {
+          // Exclude cancelled requests
+          if (t.Status === "Cancelled Request") return false;
+
+          const maxLevel = maxLevelPerCategory?.[t.RequestType];
+
+          // No approval configured
+          if (maxLevel == null) {
               return true;
-            }
-                
-            return (t.CurrentLevel >= maxLevel);
-        });
+          }
+
+          return t.CurrentLevel >= maxLevel;
+      });
     }, [ticket, maxLevelPerCategory]);
 
 
