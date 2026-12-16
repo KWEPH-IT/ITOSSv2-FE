@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo  } from 'react'
 import MainLayout from '../../MainLayout'
-import { Layout, Row, Col, Card, Button, Space, Form, message, Timeline, Tag } from "antd";
+import { Layout, Row, Col, Card, Button, Space, Form, message, Timeline, Tag, Typography } from "antd";
 import { StyledSelect } from '../../../components/StyledComponents';
 import { StyledTable } from '../../../components/StyledTable';
 import { ArrowLeftOutlined, CheckCircleFilled } from "@ant-design/icons";
@@ -66,15 +66,25 @@ const TicketCreationForm = () => {
     });
   }, [groupName]);
 
+    
+  const filtered = (employees ?? [])
+    .filter((i: vwAtKWEProps) => {
+      if (!i) return false;
 
-    const filtered = (employees ?? []).filter((i : vwAtKWEProps) =>
-      i &&
-      (
+      if (employeeId === "K1268" || employeeId === "K054") {
+        return i.Department === "RTD";
+      }
+
+      return (
         i.SuperiorId === employeeId ||
         i.DeptHeadId === employeeId ||
         i.EmployeeId === employeeId
-      )
-    );
+      );
+    })
+    .sort((a: vwAtKWEProps, b: vwAtKWEProps) =>
+    a.CompleteName.localeCompare(b.CompleteName)
+  );
+
 
     const finalEmp = filtered.length > 0
     ? filtered
@@ -557,23 +567,30 @@ const TicketCreationForm = () => {
                   setEmpDetails({EmployeeId: emp?.EmployeeId, FullName: emp?.FullName, FirstName: emp?.FirstName, LastName: emp?.LastName, EmailAddress: emp?.EmailAddress})
                 }} 
                   >
-                  {finalEmp.map((emp: vwAtKWEProps) => (
-                    <StyledSelect.Option
-                       key={emp.EmployeeId} 
-                       value={emp.EmployeeId}
-                       label={emp.CompleteName}
-                       style={{
-                        fontWeight: emp.EmployeeId === userId ? 500 : 400,
-                      }}>
-                      <Space>
-                      {emp.CompleteName}    { emp.EmployeeId === userId ? (
-                          <Tag color="blue"> YOU</Tag>
-                        )
-                          : null
-                      }
+                 {finalEmp.map((emp: vwAtKWEProps) => (
+                  <StyledSelect.Option
+                    key={emp.EmployeeId}
+                    value={emp.EmployeeId}
+                    label={`${emp.CompleteName} (${emp.EmployeeId})`}
+                  >
+                    <Space style={{ width: "100%", justifyContent: "space-between" }}>
+                      <Space size={8}>
+                        <span style={{ fontSize: 12, fontWeight: 500 }}>
+                          {emp.CompleteName}
+                        </span>
+                        <Typography.Text type="secondary" style={{ fontSize: 10 }}>
+                          {emp.EmployeeId}
+                        </Typography.Text>
                       </Space>
-                    </StyledSelect.Option>
-                  ))}
+
+                      {emp.EmployeeId === userId && (
+                        <Tag color="blue" style={{ marginRight: 0 }}>
+                          YOU
+                        </Tag>
+                      )}
+                    </Space>
+                  </StyledSelect.Option>
+                ))}
                 </StyledSelect>
               </Form.Item>
 
